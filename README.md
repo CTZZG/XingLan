@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/v/release/CTZZG/XingLan?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=00d2ff" alt="Latest Release"></a>
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/downloads/CTZZG/XingLan/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=7c3aed" alt="Total Downloads"></a>
+  <a href="https://github.com/CTZZG/xinglan-plugin-dev"><img src="https://img.shields.io/badge/%E6%8F%92%E4%BB%B6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97-xinglan--plugin--dev-ec4899" alt="Plugin Dev Guide"></a>
   <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Android%20arm64--v8a-10b981" alt="Platform">
   <img src="https://img.shields.io/badge/%E9%9A%90%E7%A7%81-%E7%BA%AF%E6%9C%AC%E5%9C%B0%E5%AE%A2%E6%88%B7%E7%AB%AF%20%C2%B7%20%E9%9B%B6%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86-f59e0b" alt="Local First">
 </p>
@@ -23,6 +24,15 @@
 | **Kavita** | EPUB / PDF 电子书 · CBZ / CBR 漫画 | 多书库系列自动折叠归档、EPUB `CFI` 精确阅读锚点同步、漫画前后分片滑窗预加载（支持条漫卷轴 / 日漫右翻 / 美漫左翻） |
 | **WebDAV / OpenList (AList)** | 影视 · 音乐 · 有声书 · 电子书 · 漫画 | 自动识别 OpenList v3 REST 与标准 WebDAV `PROPFIND`、网盘 302 防盗链请求头透传、`.strm` 自动解包、同目录及 `Subs/` 外挂字幕/歌词匹配、纯客户端本地 TMDB 海报刮削 |
 | **MusicFree 插件生态** | 在线/自建音源 · 双语歌词 | 兼容导入 MusicFree V1 / Baka V2 `.json` 订阅源与单文件 `.js` 插件，内置双语歌词自动匹配兜底 |
+| **自定义全模态插件 (`omnimedia_v1`)** | 影视 · 直播 · 音乐 · 电台 · 有声书 · 电子书 · 漫画 | 任何非 Emby 私有或自研服务均可通过单文件 `.js` 插件开箱接入全部工作台，详见 **[星澜插件开发指南](https://github.com/CTZZG/xinglan-plugin-dev)** |
+
+### 插件生态与自定义源开发
+
+想要将自己的私有媒体服、非标影视/直播源、自建有声书/电子书站或聚合服务接入星澜？请访问官方独立插件开发文档与离线校验工具仓库：
+
+- **星澜插件开发指南与 AI Skill 工具包**：**[https://github.com/CTZZG/xinglan-plugin-dev](https://github.com/CTZZG/xinglan-plugin-dev)**
+  - 内含完整中文开发教程（含**非 Emby 全模态服务同时接入影视、直播、音乐、电台与有声书**的端到端实战指南）、`omnimedia_v1` 字段级数据契约与沙箱 SDK 手册；
+  - 提供开箱即用的 TypeScript 类型声明（`types.d.ts`）、3 套标准起步模板与零外部依赖的 Node 离线契约探测 CLI（`check_plugin.js --probe`），并可直接克隆为本地 AI 编程代理 Skill。
 
 ### 播放与使用体验
 
@@ -47,17 +57,17 @@
 
 | 平台 | 架构 / 格式 | 当前状态 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` (`.apk`) | 已发布 (`v0.9.2`) | 应用包名 `com.xinglan.media`，支持 Android 8.0 – Android 16（含 16KB 页大小对齐适配） |
+| **Android** | `arm64-v8a` (`.apk`) | 已发布 (`v0.9.3`) | 应用包名 `com.xinglan.media`，支持 Android 8.0 – Android 16（含 16KB 页大小对齐适配） |
 | **Windows / macOS / Linux / TV / iOS** | 桌面端与大屏安装包 | 规划适配中 | 后续版本陆续打包发布 |
 
-> 每个 Release 均附带 `SHA256SUMS.txt` 摘要校验文件，下载后可核对文件 SHA-256 指纹确保安装包完整无篡改；也可在应用内「我的 → 应用设置 → 版本检查」配置更新源检测新版本。
+> 每个 Release 均附带 `SHA256SUMS.txt` 摘要校验文件，下载后可核对文件 SHA-256 指纹确保安装包完整无篡改；应用内「我的 → 功能设置 → 版本检查」已默认对接本仓库 `CTZZG/XingLan` 一键检测更新。
 
-### 近期更新亮点（`v0.9.2`）
+### 近期更新亮点（`v0.9.3`）
 
-- 新增 Android 原生播放内核生命周期守护与主界面退后台热保留机制，彻底修复退后台及跨模态快速切换有声书/电台/直播时的偶发闪退。
-- 优化 Emby / IPTV 直播流与网络广播电台起播缓冲策略、慢速线路自动切换及 Android 零拷贝硬解输出。
-- 优化多章节有声书长列表加载、时长校准、章节搜索与正倒序切换体验，纯净展示实时电台播放界面。
-- 新增剧集播放器上一集 / 下一集快捷切换、播完 5 秒自动连播下一集提示、末集播完自动退出及设置项开关。
+- 应用内默认版本更新检测源已正式指向 `CTZZG/XingLan`，开箱支持一键检测与 SHA-256 校验下载。
+- 全面解耦第三方全模态 `omnimedia_v1` 插件运行时：非 Emby 自定义服务插件可通过标准分类模态标签（`video / live / music / radio / audiobook / ebook / comic`）开箱接入影视点播、电视直播、音乐曲库、广播电台与书架听书/阅读，支持无损分栏隔离、继续观看增量刷新、直播会话释放与外部歌单匹配导入。
+- 同步发布独立插件开发指南与校验工具仓库 **[CTZZG/xinglan-plugin-dev](https://github.com/CTZZG/xinglan-plugin-dev)**。
+- 继承 `v0.9.2` 原生 `libmpv` 生命周期守护、退后台热保留、直播/电台缓冲切线优化与剧集自动连播能力。
 
 ---
 
