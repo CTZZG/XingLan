@@ -4,7 +4,7 @@
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/v/release/CTZZG/XingLan?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=00d2ff" alt="Latest Release"></a>
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/downloads/CTZZG/XingLan/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=7c3aed" alt="Total Downloads"></a>
   <a href="https://github.com/CTZZG/xinglan-plugin-dev"><img src="https://img.shields.io/badge/%E6%8F%92%E4%BB%B6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97-xinglan--plugin--dev-ec4899" alt="Plugin Dev Guide"></a>
-  <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Android%20arm64--v8a-10b981" alt="Platform">
+  <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Android%20%E5%85%A8%E6%9E%B6%E6%9E%84-10b981" alt="Platform">
   <img src="https://img.shields.io/badge/%E9%9A%90%E7%A7%81-%E7%BA%AF%E6%9C%AC%E5%9C%B0%E5%AE%A2%E6%88%B7%E7%AB%AF%20%C2%B7%20%E6%97%A0%E8%87%AA%E8%90%A5%E9%81%A5%E6%B5%8B-f59e0b" alt="Local First">
 </p>
 
@@ -34,9 +34,9 @@
 
 ### 日常体验与扩展支持
 
-- **顺手的音视频播放**：基于 `libmpv` 内核，支持 4K HDR、亮度/音量/倍速手势与高帧率多泳道弹幕；音轨、字幕样式与时间轴同步集中在一个面板，随手可调。
+- **顺手的音视频播放**：基于 `libmpv` 内核，支持 4K HDR、亮度/音量/倍速手势与高帧率多泳道弹幕；音轨、字幕样式与时间轴同步集中在一个面板，支持记住单部影片的字幕选择。
 - **沉浸阅读与后台续听**：内置 `foliate-js` EPUB 与 `pdfrx` PDF 渲染引擎，支持目录跳转、主题字号调节、书签批注与本地 TTS 朗读；支持通知栏播控与睡眠定时器。
-- **按需开启的扩展服务**：TMDB 海报刮削与在线弹幕默认关闭，不主动连接第三方服务；需要时填入自己的密钥或自建服务地址即可启用。
+- **按需开启的扩展服务**：TMDB 海报刮削、在线弹幕与 AI 字幕翻译均默认关闭，不主动连接第三方服务；需要时填入自己的密钥或兼容服务地址即可启用。
 - **离线缓存与 WebDAV 备份**：支持将音乐、有声书、电子书和漫画缓存到本地离线使用（视媒体源支持情况，不提供在线影视下载）；支持通过自建 WebDAV 备份播放阅读进度与媒体源配置（不含密码与密钥）。
 
 ---
@@ -57,26 +57,24 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.4` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，24.0 MB）；已装 `v0.9.3` 可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.5` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`24.1 MB`）；已装 `v0.9.4` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
-> `v0.9.4` APK SHA-256：`85c21750b697e206dfd550bfd2bbb192fa95a928965cd2b760d6aefca0c48f9a`（每个版本均附带 `SHA256SUMS.txt` 供校验；应用内「我的 → 功能设置 → 版本检查」默认对接本仓库检测更新）。
+> **正式签名与完整性校验**（应用内「我的 → 功能设置 → 版本检查」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
+> - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
+> - `XingLan-v0.9.5-arm64-v8a-release.apk`（`24.1 MB`）：`b80827be9a51a4ab0205d2e650eaf6c3972c34c89a33979e503fb6bff1ad9ae2`
+> - `XingLan-v0.9.5-armeabi-v7a-release.apk`（`23.1 MB`）：`081b2ccba2d7e7f7d7241b2f63dfa2ded42340e9d6b014f5fa0263b0552afd90`
+> - `XingLan-v0.9.5-x86_64-release.apk`（`25.3 MB`）：`5d691c0f7e6e4dd336085af6166c0ef004414439acbdbb145c70c58617d254ac`
+> - `XingLan-v0.9.5-universal-release.apk`（`62.2 MB`）：`77b59c4a2c64ee0fe4b09f1bf213293775a88a0ab7b0b24c076f449e19c07958`
 
-### 近期更新（`v0.9.4`）
+### 近期更新（`v0.9.5`）
 
-- **Emby 播放稳定性**：修复视频还没真正播出来就误判「已播完」的问题；超时或中途断流直接提示失败，不乱跳下一集、不清零原进度；优化同源 HTTPS 连接与重试（保持正常证书校验）。
-- **Jellyfin 12.4 适配**：直接支持 Jellyfin 12.4 默认认证，不用再去服务端开旧版兼容开关（保留老版 Emby 兼容）；修复部分音乐直连路径和外挂文本字幕加载。
-- **播放器面板与实测信息**：音轨、字幕、样式与时间轴同步整合到同一面板；播放信息区分服务端流信息与实测解码/画面参数（没测到标「未确认」，不把「硬解优先」直接显示成已硬解）；切线失败可重试，单线路隐藏多余换线按钮。
-- **继续观看与安静续听**：从首页或详情页点续播准确带上原片源、季集和进度，「下一集」不再显示假进度条，手动切季后不会跳回旧季；音乐冷启动恢复上次队列和断点，不会突然自动出声。
-- **添加媒体源引导**：新增按「看影视 / 听音乐 / 读书听书」分类引导；配置保存、登录验证、媒体库读取三步状态分开提示，遇到空库或拉取失败可单独重试。
-- **片库浏览与进度隔离**：WebDAV 首次进入直达设好的起始目录；修复音乐与书架的部分翻页、筛选和重复目录问题；换服务器或换账号不再沿用旧进度（仅改名不受影响）。
-- **TMDB 海报刮削**：设置里支持填写自己申请的 TMDB v3 API Key 或 v4 Read Token 并测试连通性（需自行申请，内附官网跳转入口）；自动联网刮削默认关闭，可按媒体源单独开启。
-- **本地与在线弹幕**：优先加载同目录同名 XML 弹幕；在线弹幕默认关闭，手动开启后可填自己申请的弹弹play `AppId`/`AppSecret`（附申请入口）或自建兼容地址。
-- **Navidrome 听歌记录**：支持向已挂载的 Navidrome 上报听歌记录，并在界面查看最近一次上报到 Navidrome 的状态；如需同步到 Last.fm 或 ListenBrainz，在 Navidrome 网页端绑定即可。
-- **离线缓存调整**：下线在线影视下载功能（旧视频下载任务也不再继续拉取），不影响正常在线播放缓冲；音乐、有声书、电子书和漫画仍可按媒体源支持情况正常离线缓存。
-- **歌单与备份保护**：修复普通文件夹、音乐分类和合集可能被当成歌单误删的问题；WebDAV 恢复备份遇到不同账号或媒体源冲突时会先隔离并提示确认，避免历史进度串号。
+- **字幕渲染与偏好记忆**：优化外挂 `ASS` / `SRT` / `VTT` 字幕挂载、双语副字幕协同与原样式还原；自动记住同一部影片选过的字幕轨（包括主动关掉字幕），下次续播不用再重新选一遍。
+- **按需开启的 AI 字幕翻译**：在「功能设置 → AI 字幕翻译」填入自己的 OpenAI 兼容接口地址、模型和密钥后（密钥仅加密保存在本机，默认关闭、不自动联网），看外挂文本字幕时点选一下即可按当前播放位置边看边译；拖动进度条会自动优先翻译当前片段，随时能取消或切回原字幕。
+- **正式签名与无感覆盖升级**：自 `v0.9.5` 起切换为星澜正式发布签名，并通过 Android v3.1 签名轮换衔接旧版。Android 13 及以上设备从 `v0.9.4` 下载对应架构安装包可直接覆盖升级，自动切换到正式证书并完整保留本地媒体源、密码与播放进度；Android 7–12 设备同样保留兼容签名段可直接覆盖安装（升级前仍建议顺手做一次 WebDAV 备份；若个别定制系统提示签名冲突，先备份再卸载重装即可）。
+- **旧包迁移与输入细节打磨**：切到后台时自动把最新进度落盘保存，进一步提升旧版包名跨包迁移的成功率与稳定性；优化 TMDB 接口地址、弹幕服务地址与音源插件配置的输入法键盘（地址栏不再误弹密码键盘，已保存的音源附加参数支持一键清空，自定义弹幕地址自动隐藏路径中的敏感令牌）。
 
-[查看 v0.9.4 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.4)
+[查看 v0.9.5 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.5)
 
 ---
 
