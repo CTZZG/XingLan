@@ -57,10 +57,10 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` (`.apk`) | `v0.9.4`（24.0 MB） | 包名 `com.xinglan.media`，已做 16 KB 对齐；已装 `v0.9.3` 可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.4` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，24.0 MB）；已装 `v0.9.3` 可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
-> `v0.9.4` APK SHA-256：`2537cb5b5f341476b0bc66b073576f26a3c8fc98d40628b7f41f8ad45284875c`（每个版本均附带 `SHA256SUMS.txt` 供校验；应用内「我的 → 功能设置 → 版本检查」默认对接本仓库检测更新）。
+> `v0.9.4` APK SHA-256：`85c21750b697e206dfd550bfd2bbb192fa95a928965cd2b760d6aefca0c48f9a`（每个版本均附带 `SHA256SUMS.txt` 供校验；应用内「我的 → 功能设置 → 版本检查」默认对接本仓库检测更新）。
 
 ### 近期更新（`v0.9.4`）
 
