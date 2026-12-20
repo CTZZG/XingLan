@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "description": "星澜 (XingLan) 社区弹幕源示例订阅清单（兼容弹弹play v2 / huangxd-danmu_api 协议；仅收录公开演示节点，请勿向公开仓库提交任何私服群禁止分享的专属口令地址）",
+  "sources": [
+    {
+      "name": "公开示例 · danmu_api",
+      "url": "https://logvar.saodu.wang:9999/87654321",
+      "priority": 10,
+      "enabled": true
+    }
+  ]
+}
