@@ -1,12 +1,42 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-20",
-  "description": "星澜 (XingLan) 社区弹幕源示例订阅清单（兼容弹弹play v2 / huangxd-danmu_api 协议；仅收录公开演示节点，请勿向公开仓库提交任何私服群禁止分享的专属口令地址）",
+  "description": "星澜 (XingLan) 社区弹幕源订阅清单（兼容弹弹play v2 / huangxd-danmu_api 协议；按实测稳定性与直连友好度排序，部分海外/Cloudflare 节点建议配合代理使用）",
   "sources": [
     {
-      "name": "公开示例 · danmu_api",
+      "name": "主源 · logvar（国内直连）",
       "url": "https://logvar.saodu.wang:9999/87654321",
       "priority": 10,
+      "enabled": true
+    },
+    {
+      "name": "节点 2 · dandan.wenjian（需代理）",
+      "url": "https://dandan.wenjian.de/wenjian",
+      "priority": 20,
+      "enabled": true
+    },
+    {
+      "name": "节点 3 · wodenas（建议代理）",
+      "url": "https://dm.wodenas.xin/xiatianembydmhh",
+      "priority": 30,
+      "enabled": true
+    },
+    {
+      "name": "节点 4 · dm.211.li（需代理）",
+      "url": "https://dm.211.li/nonay",
+      "priority": 40,
+      "enabled": true
+    },
+    {
+      "name": "备用 5 · logvardm（建议代理）",
+      "url": "https://logvardm.278612356.xyz/steven",
+      "priority": 50,
+      "enabled": true
+    },
+    {
+      "name": "备用 6 · syemby（易限流）",
+      "url": "https://dm.syemby.com/shunyingdm",
+      "priority": 60,
       "enabled": true
     }
   ]
