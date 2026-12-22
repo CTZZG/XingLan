@@ -57,23 +57,23 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.9` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`24.3 MB`）；已装 `v0.9.4` ～ `v0.9.8` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.10` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`24.3 MB`）；已装 `v0.9.4` ～ `v0.9.9` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v0.9.9-arm64-v8a-release.apk`（`24.3 MB`）：`bebcb898737e38ec95ef519a73c4b10eb6f7b741dcdd16921491e089f9ca9e7e`
-> - `XingLan-v0.9.9-armeabi-v7a-release.apk`（`23.3 MB`）：`48d4f76695fbc9b02baec3ea3fd46059e457ca9f47cc455808facaf785588986`
-> - `XingLan-v0.9.9-x86_64-release.apk`（`25.4 MB`）：`94544ccaf58a1dd797b71f105e477b24118b3bacc0c23f75c52139779701abab`
-> - `XingLan-v0.9.9-universal-release.apk`（`62.0 MB`）：`58a7609d3fafeb4d69631e632ebb2d23a811d2dace458b8d8d193d1d2a114c01`
+> - `XingLan-v0.9.10-arm64-v8a-release.apk`（`24.3 MB`）：`e93d0d6580801e1e08f5afa8b95363044075ad300f5305960d2977b0a07c692b`
+> - `XingLan-v0.9.10-armeabi-v7a-release.apk`（`23.3 MB`）：`3870ef0b6a2d51d00a6a546888de690a4e74e2c29f6154876a6a3b5defd0af8d`
+> - `XingLan-v0.9.10-x86_64-release.apk`（`25.4 MB`）：`8fe8594e6843ac1dbcad952448900dea131e4476697097dd315a99aca87231c2`
+> - `XingLan-v0.9.10-universal-release.apk`（`62.0 MB`）：`6e1483d26301faf422a33788bb9ed2e364e346fea973a67852b756f208409f82`
 
-### 近期更新（`v0.9.9`）
+### 近期更新（`v0.9.10`）
 
-- **多源弹幕池、四模式鉴权与 AI 双语字幕实时翻译**：支持挂载多个自建弹幕服务与私有弹幕源订阅（公开社区订阅示例模板见 [`docs/danmaku_sources.json`](docs/danmaku_sources.json)），内置无鉴权/路径口令、Bearer Token、自定义请求头与 URL 查询参数四种独立鉴权模式及并发测速、10 分钟故障熔断顺延；支持接入兼容 OpenAI 接口的大模型按时间轴窗口实时翻译外语字幕为中文双语。
-- **案头分组书架与多集有声书无缝升级**：重做书架首页布局、全部书源快切墙与长按快捷操作菜单；升级多集有声小说库精准发现与离线缓存连续性。
-- **流媒体租约、`libmpv` 无缝切歌与系统媒体键加固**：加固跨源 302 防盗链凭据隔离、流式 Gzip HLS 清单内存保护与幂等重试策略；修复前台播放视频时蓝牙耳机/系统媒体键快进误跳回 `0:00` 及暂停无响应的问题，并完成短横屏 `1.6×` 大字号全场景零溢出适配。
+- **严格互斥的双模字幕状态机**：重构 `libmpv` 原生特效/图形字幕（ASS / SSA / PGS / VobSub）与软字幕层的串行互斥切换管线，彻底解决并发选轨重入引发的双层字幕叠影、换集显隐残留及内封自动选轨（`sid=auto`）漏检问题，并在原生 ASS 模式下自动抑制冗余副字幕解码。
+- **统一高清软字幕层 `OmniSoftSubtitleOverlay` 与默认策略优化**：弃用存在二次缩字与边距不刷新缺陷的内置 `SubtitleView`，统一普通 SRT / WebVTT 纯文本字幕与 AI 双语翻译字幕渲染；校准横竖屏字号比例使其与原生白色 ASS 视觉对齐，实时响应「垂直位置」滑块，强化四向黑描边与圆角底框，并将默认风格设为「白投影」、默认关闭自动副字幕以避免多轨番剧堆叠 4 行字幕。
+- **社区弹幕示例订阅清单扩充**：更新 [`docs/danmaku_sources.json`](docs/danmaku_sources.json)，收录 6 个经实测兼容弹弹play v2 协议的可用弹幕源并按国内直连友好度与响应速度排序。
 
-[查看 v0.9.9 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.9)
+[查看 v0.9.10 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.10)
 
 ---
 
