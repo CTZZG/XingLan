@@ -57,23 +57,23 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.10` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`24.3 MB`）；已装 `v0.9.4` ～ `v0.9.9` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.11` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`26.3 MB`）；已装 `v0.9.4` ～ `v0.9.10` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v0.9.10-arm64-v8a-release.apk`（`24.3 MB`）：`e93d0d6580801e1e08f5afa8b95363044075ad300f5305960d2977b0a07c692b`
-> - `XingLan-v0.9.10-armeabi-v7a-release.apk`（`23.3 MB`）：`3870ef0b6a2d51d00a6a546888de690a4e74e2c29f6154876a6a3b5defd0af8d`
-> - `XingLan-v0.9.10-x86_64-release.apk`（`25.4 MB`）：`8fe8594e6843ac1dbcad952448900dea131e4476697097dd315a99aca87231c2`
-> - `XingLan-v0.9.10-universal-release.apk`（`62.0 MB`）：`6e1483d26301faf422a33788bb9ed2e364e346fea973a67852b756f208409f82`
+> - `XingLan-v0.9.11-arm64-v8a-release.apk`（`26.3 MB`）：`56c98addd2982f1fe02ab242fa638a282e46a338f430fdd52f48303d6dee970c`
+> - `XingLan-v0.9.11-armeabi-v7a-release.apk`（`25.3 MB`）：`eb5365269e968ed794782e9d6bf56633fb85cc686c349906cbbf47cb2cdd9089`
+> - `XingLan-v0.9.11-x86_64-release.apk`（`27.5 MB`）：`6ed86db512e43724979ecb6a3f3c7911b7c6dee056be73bf73d30396792e4b57`
+> - `XingLan-v0.9.11-universal-release.apk`（`68.0 MB`）：`f58416ac57b943e49061c3558da213ec2f0ffed11d8918f8e1666f65e0227beb`
 
-### 近期更新（`v0.9.10`）
+### 近期更新（`v0.9.11`）
 
-- **严格互斥的双模字幕状态机**：重构 `libmpv` 原生特效/图形字幕（ASS / SSA / PGS / VobSub）与软字幕层的串行互斥切换管线，彻底解决并发选轨重入引发的双层字幕叠影、换集显隐残留及内封自动选轨（`sid=auto`）漏检问题，并在原生 ASS 模式下自动抑制冗余副字幕解码。
-- **统一高清软字幕层 `OmniSoftSubtitleOverlay` 与默认策略优化**：弃用存在二次缩字与边距不刷新缺陷的内置 `SubtitleView`，统一普通 SRT / WebVTT 纯文本字幕与 AI 双语翻译字幕渲染；校准横竖屏字号比例使其与原生白色 ASS 视觉对齐，实时响应「垂直位置」滑块，强化四向黑描边与圆角底框，并将默认风格设为「白投影」、默认关闭自动副字幕以避免多轨番剧堆叠 4 行字幕。
-- **社区弹幕示例订阅清单扩充**：更新 [`docs/danmaku_sources.json`](docs/danmaku_sources.json)，收录 6 个经实测兼容弹弹play v2 协议的可用弹幕源并按国内直连友好度与响应速度排序。
+- **蓝光原盘 TrueHD / MLP 无损音频与 PGS 图形字幕全解码支持**：Android 端 `libmpv` 内核升级至官方全解码器构建（`v1.1.11 full`，支持 Android 15/16 `16 KB` 页大小对齐），完整补齐 **Dolby TrueHD / Atmos、MLP** 无损音轨与 **蓝光 PGS（`hdmv_pgs_subtitle`）** 图形字幕解码器，彻底解决播放蓝光原盘 Remux 影片无声的问题；同步为 Android 音频输出加入 `opensles -> audiotrack` 自动降级回退链与脱敏诊断日志。
+- **简繁同语种副字幕智能去重与历史默认配置迁移**：针对从 `v0.9.9` 等旧版本覆盖升级且未手动修改过字幕偏好的设备，首次启动自动将遗留黑底盒与自动副字幕一次性迁移为清爽的「白投影（白字黑描边）」单轨默认；即使手动开启「自动选择副字幕」，主轨为中文时也会智能跳过其他简繁中文轨、虚拟弹幕轨与位图轨，仅匹配异语种软字幕，彻底消除简繁双行同屏叠字。
+- **软字幕安全底距与播控底栏平滑避让**：适度抬高软字幕基础底部安全间距，并在呼出视频 OSD 播控栏时自动将软字幕平滑上抬至进度条与双行控制栏上方，收起播控栏后自然回落，不再出现进度条拦腰遮挡字幕的现象。
 
-[查看 v0.9.10 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.10)
+[查看 v0.9.11 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.11)
 
 ---
 
