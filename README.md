@@ -57,24 +57,24 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.0.1` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.4 MB`）；已装 `v0.9.4` ～ `v0.9.11` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.0` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.5 MB`）；已装 `v0.9.4` ～ `v1.0.1` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v1.0.1-arm64-v8a-release.apk`（`27.4 MB`）：`9c3929a125ae71d1ec12c1959a0050b009c6b99263da6aaa078f4207d1331146`
-> - `XingLan-v1.0.1-armeabi-v7a-release.apk`（`26.4 MB`）：`dc2beceb5d6c6fcd9b52ef3f301e0a373940343170fea59f07d21248c8288bd0`
-> - `XingLan-v1.0.1-x86_64-release.apk`（`28.6 MB`）：`bf3dcfd4fa9e551629b3d79a6db13fa2b232e7bf655ffc3da19fb7bf25dff010`
-> - `XingLan-v1.0.1-universal-release.apk`（`71.4 MB`）：`291baddbe243cef4d9bcfd66560c8aaeb4f57bdcaf8448a86dd76e9b55b53f93`
+> - `XingLan-v1.1.0-arm64-v8a-release.apk`（`27.5 MB`）：`72c449baed36bf0e34e5df112ade698d86a16518613f0a1cb662ed8d3b2b1f75`
+> - `XingLan-v1.1.0-armeabi-v7a-release.apk`（`26.6 MB`）：`be454a434489eb53eec34056ff3e2a513ce2cebde2297c090ebec30e74f392d9`
+> - `XingLan-v1.1.0-x86_64-release.apk`（`28.7 MB`）：`cb802dfbfd2d1a111274ff6de5da251ad98eae814ee9df60b59da8081ad69200`
+> - `XingLan-v1.1.0-universal-release.apk`（`71.8 MB`）：`85882c2ca035a08b931340788dd9f1bebdcfa88c3750e5f796fdd97fff70e6c3`
 
-### 近期更新（`v1.0.1`）
+### 近期更新（`v1.1.0`）
 
-- **大型媒体库分窗秒开与多源严格隔离**：重构本地目录与首页加载为按需分窗分页水合，万条级 Emby / Jellyfin / 音乐与书库秒开无卡顿；强化多服务器与隐藏模态间的原子级书架隔离，避免切换源或隐藏模态时误清跨源缓存，旧版覆盖升级后自动平滑迁移数据。
-- **跨端进度与 WebDAV 同步双向防覆写**：解耦播放停止通知与进度落盘，杜绝播放器冷启动、秒退或切源时的 `0ms` 误覆写与重复上报；WebDAV 同步升级支持 EPUB `CFI` / PDF 与漫画阅读锚点及已读完状态双向保护，恢复前自动预检防误覆盖。
-- **离线缓存完整性校验与静默断流秒级取消**：为离线缓存加入 SHA-256 完整性防篡改核验与更稳健的断点续传恢复；修复弱网或静默挂起连接导致下载无法取消的问题，取消任务立即中止底层连接。
-- **插件兼容性与 Android 新系统稳定性加固**：增强 Audiobookshelf（含 Audnext 兼容有声书服务）、Emby / Jellyfin 与 Navidrome 连接器的请求幂等与弱网重试控制，并加固 Android 17 / WebView 插件桥接异常路径，减少长时运行异常挂起。
+- **媒体源生效开关与多源订阅自选导入**：支持单源、批量与订阅级随时禁用或重新启用媒体源，禁用期间保留本地缓存，已下载的离线内容仍可正常播放与阅读，重新启用后秒级恢复并自动补传进度；多源订阅支持先预览清单再按需勾选安装或后续「选择 / 补装」。
+- **冷启动与大库性能提速**：冷启动阶段零无谓预读已禁用源的密钥与脚本，插件按需懒加载并自动校验完整性；为本地搜索与元数据更新补齐 SQLite 索引，并增加异常断电损坏隔离重建能力。
+- **聚合 / 单源搜索体验升级**：支持一键切换全源聚合或单源精准搜索，支持在途搜索一键「停止」立即取消请求；禁用或恢复媒体源后，自动联动更新搜索结果与封面显示。
+- **播放、阅读与全端高字号排版打磨**：修复 WebDAV / OpenList 双语翻译歌词与 OpenList 目录封面显示，优化第三方音源网络失败快速止损与混合队列循环播放，修复分页漫画浮层点击误翻页，并全面加固横屏与 1.6× 大字号下的侧边导航栏、底栏与弹窗排版。
 
-[查看 v1.0.1 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.0.1)
+[查看 v1.1.0 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.0)
 
 ---
 
