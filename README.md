@@ -57,23 +57,24 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v0.9.11` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`26.3 MB`）；已装 `v0.9.4` ～ `v0.9.10` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.0.1` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.4 MB`）；已装 `v0.9.4` ～ `v0.9.11` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v0.9.11-arm64-v8a-release.apk`（`26.3 MB`）：`56c98addd2982f1fe02ab242fa638a282e46a338f430fdd52f48303d6dee970c`
-> - `XingLan-v0.9.11-armeabi-v7a-release.apk`（`25.3 MB`）：`eb5365269e968ed794782e9d6bf56633fb85cc686c349906cbbf47cb2cdd9089`
-> - `XingLan-v0.9.11-x86_64-release.apk`（`27.5 MB`）：`6ed86db512e43724979ecb6a3f3c7911b7c6dee056be73bf73d30396792e4b57`
-> - `XingLan-v0.9.11-universal-release.apk`（`68.0 MB`）：`f58416ac57b943e49061c3558da213ec2f0ffed11d8918f8e1666f65e0227beb`
+> - `XingLan-v1.0.1-arm64-v8a-release.apk`（`27.4 MB`）：`9c3929a125ae71d1ec12c1959a0050b009c6b99263da6aaa078f4207d1331146`
+> - `XingLan-v1.0.1-armeabi-v7a-release.apk`（`26.4 MB`）：`dc2beceb5d6c6fcd9b52ef3f301e0a373940343170fea59f07d21248c8288bd0`
+> - `XingLan-v1.0.1-x86_64-release.apk`（`28.6 MB`）：`bf3dcfd4fa9e551629b3d79a6db13fa2b232e7bf655ffc3da19fb7bf25dff010`
+> - `XingLan-v1.0.1-universal-release.apk`（`71.4 MB`）：`291baddbe243cef4d9bcfd66560c8aaeb4f57bdcaf8448a86dd76e9b55b53f93`
 
-### 近期更新（`v0.9.11`）
+### 近期更新（`v1.0.1`）
 
-- **蓝光原盘 TrueHD / MLP 无损音频与 PGS 图形字幕全解码支持**：Android 端 `libmpv` 内核升级至官方全解码器构建（`v1.1.11 full`，支持 Android 15/16 `16 KB` 页大小对齐），完整补齐 **Dolby TrueHD / Atmos、MLP** 无损音轨与 **蓝光 PGS（`hdmv_pgs_subtitle`）** 图形字幕解码器，彻底解决播放蓝光原盘 Remux 影片无声的问题；同步为 Android 音频输出加入 `opensles -> audiotrack` 自动降级回退链与脱敏诊断日志。
-- **简繁同语种副字幕智能去重与历史默认配置迁移**：针对从 `v0.9.9` 等旧版本覆盖升级且未手动修改过字幕偏好的设备，首次启动自动将遗留黑底盒与自动副字幕一次性迁移为清爽的「白投影（白字黑描边）」单轨默认；即使手动开启「自动选择副字幕」，主轨为中文时也会智能跳过其他简繁中文轨、虚拟弹幕轨与位图轨，仅匹配异语种软字幕，彻底消除简繁双行同屏叠字。
-- **软字幕安全底距与播控底栏平滑避让**：适度抬高软字幕基础底部安全间距，并在呼出视频 OSD 播控栏时自动将软字幕平滑上抬至进度条与双行控制栏上方，收起播控栏后自然回落，不再出现进度条拦腰遮挡字幕的现象。
+- **大型媒体库分窗秒开与多源严格隔离**：重构本地目录与首页加载为按需分窗分页水合，万条级 Emby / Jellyfin / 音乐与书库秒开无卡顿；强化多服务器与隐藏模态间的原子级书架隔离，避免切换源或隐藏模态时误清跨源缓存，旧版覆盖升级后自动平滑迁移数据。
+- **跨端进度与 WebDAV 同步双向防覆写**：解耦播放停止通知与进度落盘，杜绝播放器冷启动、秒退或切源时的 `0ms` 误覆写与重复上报；WebDAV 同步升级支持 EPUB `CFI` / PDF 与漫画阅读锚点及已读完状态双向保护，恢复前自动预检防误覆盖。
+- **离线缓存完整性校验与静默断流秒级取消**：为离线缓存加入 SHA-256 完整性防篡改核验与更稳健的断点续传恢复；修复弱网或静默挂起连接导致下载无法取消的问题，取消任务立即中止底层连接。
+- **插件兼容性与 Android 新系统稳定性加固**：增强 Audiobookshelf（含 Audnext 兼容有声书服务）、Emby / Jellyfin 与 Navidrome 连接器的请求幂等与弱网重试控制，并加固 Android 17 / WebView 插件桥接异常路径，减少长时运行异常挂起。
 
-[查看 v0.9.11 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v0.9.11)
+[查看 v1.0.1 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.0.1)
 
 ---
 
