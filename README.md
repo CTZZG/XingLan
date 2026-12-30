@@ -53,29 +53,28 @@
 
 本仓库用于发布安装包与版本公告，不包含客户端源码。安装时请从 Releases 的 `Assets` 列表下载 `.apk` 文件，无需下载源码压缩包。
 
-- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases)
+- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.2 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.2/XingLan-v1.1.2-arm64-v8a-release.apk)
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.1` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.6 MB`）；已装 `v0.9.4` ～ `v1.1.0` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.2` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.9 MB`）；已装 `v0.9.4` ～ `v1.1.1` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v1.1.1-arm64-v8a-release.apk`（`27.6 MB`）：`3c3cdc8a95aac9b482a7ab8133d782185f08135385f47cefee036538be3260e1`
-> - `XingLan-v1.1.1-armeabi-v7a-release.apk`（`26.7 MB`）：`0a6895cf0e8442c9c853a665d3c9f0b9333390af37ed871dfe4c151e743fecd2`
-> - `XingLan-v1.1.1-x86_64-release.apk`（`28.8 MB`）：`23bbaebab557791f1d9e45e015556823518d675ab6cbe96b7f99caa820a86804`
-> - `XingLan-v1.1.1-universal-release.apk`（`72.1 MB`）：`221a6f5eb5732eb76f2172bd4d8dacc1adb2144de3a30a6eac06764bd2c2163f`
+> - `XingLan-v1.1.2-arm64-v8a-release.apk`（`27.9 MB`）：`488759c55f20ef14b5e143e0d49bdd88c3e501457c44e717b4fe70c2f5110af2`
+> - `XingLan-v1.1.2-armeabi-v7a-release.apk`（`27.0 MB`）：`1faedbb68b9c3bb1876fe61507eb88f650f5709deb49e83a83213d4cb70d6e4f`
+> - `XingLan-v1.1.2-x86_64-release.apk`（`29.1 MB`）：`4696531cd5d77f02b30ca67810b405f34db0b902ef52ba883fe7b5bb81f0101e`
+> - `XingLan-v1.1.2-universal-release.apk`（`72.9 MB`）：`1126564e32f51552059aa349373cb269ca6af556d7d2293a1e971d9cd1beb17f`
 
-### 近期更新（`v1.1.1`）
+### 近期更新（`v1.1.2`）
 
-- **播放引擎可靠性与连接复用加固**：新增首帧真值单调门控消除黑屏假进度与退出后残留后台播放，针对单硬件解码通道设备加入 Android `Surface` 尺寸预绑定与锁排空自愈；为 Emby / Jellyfin 播放链路引入可复用 TLS 上游连接池与跨域重定向凭据隔离，并在 `503` 或无兼容流时快速止损。
-- **冷启动显著提速与 Android 17 数据库零报错**：冷启动阶段延迟初始化 `media_kit` 视频输出并加入本地密钥内存缓存与编译期插件摘要核验，多源实测冷启动耗时降低约 `34.7%`；改进 Android 17 SQLite FTS5 探测与回退缓存，彻底消除启动期 `no such module: fts5` 报错。
-- **多源聚合搜索提速与书架加载态收敛**：优化多源并发聚合搜索与插件有界并发拉取，优先流式呈现结果并消除慢尾源拖慢整轮检索，多源全量搜索提速超 2 倍且零失败收敛；修复书架多源刷新时的不确定加载态收敛问题。
-- **播放渲染减负与综合稳定性修复**：引入 `10Hz` 双通道 `PlaybackClock` 将进度条与歌词高频刷新从主控状态解耦，降低播放期 UI 重绘开销，并同步修复多处边界回归问题。
+- **冷启动首帧零阻塞再提速**：新增 `FirstFrameSettledGate` 将 WebView 预热、续播刷新与后台水合延后至首帧真实上屏静默期后，多源实测冷启中位耗时压降至 `503ms`（`p99` 中位 `65ms`），同步优化多源聚合搜索资源竞争与按源过滤体验。
+- **IPTV 直播、VOD 快开与 MPEG-DASH 桥接**：新增本地 MPEG-DASH → HLS v7 无损桥接，强化播放租约代理持久复用、DNS 缓存、伪装/Gzip `#EXTM3U` 嗅探、兼容 UA `403` 自动重试与跨域凭据剥离，并提升剧集连播与直播切台首帧守护稳定性。
+- **弹幕字幕联动与界面打磨**：修复切集与双模字幕切换下的弹幕竞态与重复加载问题，完善播控 HUD、音乐歌词联动及短横屏高字号自适应布局。
+- **书架工作台与 `foliate-js` 阅读器升级**：新增书架视图持久化、6 种排序、格式角标、续读快捷条与 Kavita 多卷专属选卷抽屉；全后端阅读器统一底栏「界面」面板并支持防自锁 3×3 热区定制；修补 `foliate-js` 的 `GB18030/GBK` ZIP 编码、伪 `.cbr` 识别、缺失 Manifest 插图直读与外链/脚本沙盒净化。
 
-[查看 v1.1.1 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.1)
-
+[查看 v1.1.2 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.2)
 ---
 
 ## Star 趋势
