@@ -1,0 +1,187 @@
+name: Publish Release to Telegram
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v1.1.3; empty = latest release)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-telegram:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.draft
+    steps:
+      - name: Download release metadata and arm64-v8a APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view --repo "${{ github.repository }}" --json tagName -q .tagName)
+          fi
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+
+          mkdir -p release_assets
+          gh release view "$TAG" --repo "${{ github.repository }}" \
+            --json tagName,name,url,body,isPrerelease > release_assets/meta.json
+
+          gh release download "$TAG" --repo "${{ github.repository }}" \
+            --pattern "*-arm64-v8a-release.apk" \
+            --pattern "SHA256SUMS.txt" \
+            --dir release_assets || true
+
+          APK_FILE=$(find release_assets -maxdepth 1 -name '*-arm64-v8a-release.apk' | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            echo "Error: arm64-v8a release APK not found in release $TAG" >&2
+            exit 1
+          fi
+          echo "APK_FILE=$APK_FILE" >> "$GITHUB_ENV"
+          echo "APK_NAME=$(basename "$APK_FILE")" >> "$GITHUB_ENV"
+
+      - name: Format Telegram caption and inline keyboard
+        env:
+          TELEGRAM_FEEDBACK_URL: ${{ vars.TELEGRAM_FEEDBACK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, html, json, os, re
+
+          meta = json.load(open("release_assets/meta.json", encoding="utf-8"))
+          tag = meta["tagName"]
+          title = meta.get("name") or f"星澜 XingLan {tag}"
+          url = meta["url"]
+          body = (meta.get("body") or "").strip()
+          is_pre = bool(meta.get("isPrerelease"))
+          repo = os.environ.get("GITHUB_REPOSITORY", "CTZZG/XingLan")
+
+          apk_path = os.environ["APK_FILE"]
+          apk_name = os.environ["APK_NAME"]
+          size_mb = os.path.getsize(apk_path) / (1024 * 1024)
+
+          sha256 = ""
+          sums_path = "release_assets/SHA256SUMS.txt"
+          if os.path.isfile(sums_path):
+              for line in open(sums_path, encoding="utf-8"):
+                  parts = line.strip().split()
+                  if len(parts) >= 2 and parts[1].endswith(apk_name):
+                      sha256 = parts[0]
+                      break
+          if not sha256:
+              h = hashlib.sha256()
+              with open(apk_path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              sha256 = h.hexdigest()
+
+          lines = []
+          for raw in body.splitlines():
+              s = raw.strip()
+              if not s:
+                  continue
+              if re.match(r"^#{1,4}\s*(下载|升级|安装|校验|Download|Install)", s, re.I):
+                  break
+              if re.match(r"^#{1,4}\s+", s):
+                  heading = re.sub(r"^#{1,4}\s+", "", s)
+                  lines.append(f"\n<b>{html.escape(heading)}</b>")
+              elif re.match(r"^[-*]\s+", s):
+                  item = re.sub(r"^[-*]\s+", "", s)
+                  item = html.escape(item)
+                  item = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", item)
+                  item = re.sub(r"`([^`]+)`", r"<code>\1</code>", item)
+                  lines.append(f"• {item}")
+              elif not lines:
+                  para = html.escape(s)
+                  para = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", para)
+                  para = re.sub(r"`([^`]+)`", r"<code>\1</code>", para)
+                  lines.append(para)
+
+          icon = "🧪" if is_pre else "🚀"
+          kind = "预览版" if is_pre else "正式版"
+          tag_clean = re.sub(r"[^0-9A-Za-z_]", "_", tag)
+          header = f"<b>{icon} {html.escape(title)} {kind}发布</b>\n\n"
+          footer = (
+              f"\n\n<b>安装包信息</b>\n"
+              f"• 文件：<code>{html.escape(apk_name)}</code>（{size_mb:.1f} MB）\n"
+              f"• SHA-256：<code>{sha256}</code>\n\n"
+              f"#星澜 #XingLan #版本发布 #{tag_clean}"
+          )
+
+          def tg_len(s: str) -> int:
+              plain = html.unescape(re.sub(r"<[^>]+>", "", s))
+              return len(plain.encode("utf-16-le")) // 2
+
+          ellipsis = "\n……完整更新说明请点击下方按钮查看"
+          budget = 1000 - tg_len(header) - tg_len(footer) - tg_len(ellipsis)
+          picked = []
+          truncated = False
+          for ln in lines:
+              candidate = "\n".join(picked + [ln]).strip()
+              if tg_len(candidate) <= budget:
+                  picked.append(ln)
+              else:
+                  truncated = True
+                  break
+          while picked and picked[-1].startswith("\n<b>") and picked[-1].endswith("</b>"):
+              picked.pop()
+
+          body_text = "\n".join(picked).strip()
+          if truncated:
+              body_text = (body_text + ellipsis).strip()
+
+          caption = header + body_text + footer
+          assert tg_len(caption) <= 1024, f"Caption too long: {tg_len(caption)}"
+
+          feedback_url = os.environ.get("TELEGRAM_FEEDBACK_URL", "").strip()
+          second_row = []
+          if feedback_url:
+              second_row.append({"text": "💬 申请加入私密反馈群", "url": feedback_url})
+          second_row.append({"text": "🐛 提交 Issue", "url": f"https://github.com/{repo}/issues"})
+
+          markup = {
+              "inline_keyboard": [
+                  [{"text": "📋 完整更新日志与其他架构包", "url": url}],
+                  second_row,
+              ]
+          }
+
+          with open("release_assets/caption.html", "w", encoding="utf-8") as f:
+              f.write(caption)
+          with open("release_assets/reply_markup.json", "w", encoding="utf-8") as f:
+              json.dump(markup, f, ensure_ascii=False)
+          print(f"Caption prepared ({tg_len(caption)}/1024 UTF-16 units)")
+          PY
+
+      - name: Send APK and release notes to Telegram channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@XingLanApp' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            echo "Error: TELEGRAM_BOT_TOKEN secret is not configured" >&2
+            exit 1
+          fi
+
+          RESP=$(curl -fsS --max-time 180 \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "document=@${APK_FILE};filename=${APK_NAME}" \
+            -F "caption=<release_assets/caption.html" \
+            --form-string "parse_mode=HTML" \
+            -F "reply_markup=<release_assets/reply_markup.json" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")
+
+          echo "$RESP" | jq -e '.ok == true' >/dev/null || {
+            echo "Telegram API error: $RESP" >&2
+            exit 1
+          }
+          echo "Published ${RELEASE_TAG} to ${TELEGRAM_CHAT_ID} successfully."
