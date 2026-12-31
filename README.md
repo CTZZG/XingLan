@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/v/release/CTZZG/XingLan?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=00d2ff" alt="Latest Release"></a>
   <a href="https://github.com/CTZZG/XingLan/releases"><img src="https://img.shields.io/github/downloads/CTZZG/XingLan/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=7c3aed" alt="Total Downloads"></a>
+  <a href="https://t.me/XingLanApp"><img src="https://img.shields.io/badge/Telegram-%E5%8F%91%E5%B8%83%E9%A2%91%E9%81%93%20%40XingLanApp-26A5E4?logo=telegram&logoColor=white" alt="Telegram Channel"></a>
   <a href="https://github.com/CTZZG/xinglan-plugin-dev"><img src="https://img.shields.io/badge/%E6%8F%92%E4%BB%B6%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97-xinglan--plugin--dev-ec4899" alt="Plugin Dev Guide"></a>
   <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Android%20%E5%85%A8%E6%9E%B6%E6%9E%84-10b981" alt="Platform">
   <img src="https://img.shields.io/badge/%E9%9A%90%E7%A7%81-%E7%BA%AF%E6%9C%AC%E5%9C%B0%E5%AE%A2%E6%88%B7%E7%AB%AF%20%C2%B7%20%E6%97%A0%E8%87%AA%E8%90%A5%E9%81%A5%E6%B5%8B-f59e0b" alt="Local First">
@@ -54,6 +55,7 @@
 本仓库用于发布安装包与版本公告，不包含客户端源码。安装时请从 Releases 的 `Assets` 列表下载 `.apk` 文件，无需下载源码压缩包。
 
 - **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.3 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.3/XingLan-v1.1.3-arm64-v8a-release.apk)
+- **[Telegram 发布频道 `@XingLanApp`](https://t.me/XingLanApp)** · 同步推送新版 `arm64-v8a` 安装包与更新公告；交流与 Bug 反馈可通过频道置顶帖申请加入私密反馈群，或直接提交 [GitHub Issues](https://github.com/CTZZG/XingLan/issues)
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
