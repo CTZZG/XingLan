@@ -53,28 +53,29 @@
 
 本仓库用于发布安装包与版本公告，不包含客户端源码。安装时请从 Releases 的 `Assets` 列表下载 `.apk` 文件，无需下载源码压缩包。
 
-- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.2 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.2/XingLan-v1.1.2-arm64-v8a-release.apk)
+- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.3 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.3/XingLan-v1.1.3-arm64-v8a-release.apk)
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.2` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`27.9 MB`）；已装 `v0.9.4` ～ `v1.1.1` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.3` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`28.7 MB`）；已装 `v0.9.4` ～ `v1.1.2` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
-> - 正式签名证书 SHA-256：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
-> - `XingLan-v1.1.2-arm64-v8a-release.apk`（`27.9 MB`）：`488759c55f20ef14b5e143e0d49bdd88c3e501457c44e717b4fe70c2f5110af2`
-> - `XingLan-v1.1.2-armeabi-v7a-release.apk`（`27.0 MB`）：`1faedbb68b9c3bb1876fe61507eb88f650f5709deb49e83a83213d4cb70d6e4f`
-> - `XingLan-v1.1.2-x86_64-release.apk`（`29.1 MB`）：`4696531cd5d77f02b30ca67810b405f34db0b902ef52ba883fe7b5bb81f0101e`
-> - `XingLan-v1.1.2-universal-release.apk`（`72.9 MB`）：`1126564e32f51552059aa349373cb269ca6af556d7d2293a1e971d9cd1beb17f`
+> - 正式签名证书 SHA-256（v3.1 `API 33+`）：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
+> - 兼容升级签名证书 SHA-256（v3.1 `API 24–32`）：`E4:5A:0B:84:D8:A8:CF:FD:2D:3F:2B:43:2C:BA:90:95:0A:8B:30:96:9C:2F:62:CF:C2:AD:63:26:0A:48:55:B8`
+> - `XingLan-v1.1.3-arm64-v8a-release.apk`（`28.7 MB`）：`e36a2c68a1c7ed002f40794174ab0131214ae675a5ebbf8d7b9210d560e329a8`
+> - `XingLan-v1.1.3-armeabi-v7a-release.apk`（`27.9 MB`）：`449c714a30de3cce9c015ea82f97be69e990e9603768344150e277615e08be5f`
+> - `XingLan-v1.1.3-x86_64-release.apk`（`30.0 MB`）：`55a90ba5ebd9729e7dded84295c3414da476d64f155e3b789f5d34809e30d5cd`
+> - `XingLan-v1.1.3-universal-release.apk`（`74.2 MB`）：`3c16d20d38fd5f868fea03af619bd87826c6ce3cd55cb7b8031c3556e402de12`
 
-### 近期更新（`v1.1.2`）
+### 近期更新（`v1.1.3`）
 
-- **冷启动首帧零阻塞再提速**：新增 `FirstFrameSettledGate` 将 WebView 预热、续播刷新与后台水合延后至首帧真实上屏静默期后，多源实测冷启中位耗时压降至 `503ms`（`p99` 中位 `65ms`），同步优化多源聚合搜索资源竞争与按源过滤体验。
-- **IPTV 直播、VOD 快开与 MPEG-DASH 桥接**：新增本地 MPEG-DASH → HLS v7 无损桥接，强化播放租约代理持久复用、DNS 缓存、伪装/Gzip `#EXTM3U` 嗅探、兼容 UA `403` 自动重试与跨域凭据剥离，并提升剧集连播与直播切台首帧守护稳定性。
-- **弹幕字幕联动与界面打磨**：修复切集与双模字幕切换下的弹幕竞态与重复加载问题，完善播控 HUD、音乐歌词联动及短横屏高字号自适应布局。
-- **书架工作台与 `foliate-js` 阅读器升级**：新增书架视图持久化、6 种排序、格式角标、续读快捷条与 Kavita 多卷专属选卷抽屉；全后端阅读器统一底栏「界面」面板并支持防自锁 3×3 热区定制；修补 `foliate-js` 的 `GB18030/GBK` ZIP 编码、伪 `.cbr` 识别、缺失 Manifest 插图直读与外链/脚本沙盒净化。
+- **Android 原生 Media3 (ExoPlayer) 双引擎协同与 DASH ClearKey 解密**：新增 Media3 / ExoPlayer 作为 MPEG-DASH 与加密流专属加速引擎，与 `libmpv` 实现按流智能路由；新增纯 Dart fMP4 CENC ClearKey 解密与本地无损桥接，强化伪装/Gzip HLS 嗅探、多跳重定向透传以及无许可证加密流快速熔断止损。
+- **直播端到端极速起播与跨源自动换源大幅提速**：直播首包路径异步非阻塞化，优化 `libmpv` 与 Media3 直播低延迟冷启缓冲参数；引入纯内存会话级通道记忆（已知失效通道秒级跳过、上次健康线路优先、移动端 1080p 优选与运行时 4K 降权保护）与并发分档跨源检索（命中早停 + 即时取消），显著缩短直播冷热起播与跨源救活耗时。
+- **智能频道名归一化匹配与播中稳态防误切**：升级直播频道名归一化匹配器，广泛覆盖简繁、清晰度后缀与常见台名别名，大幅提升跨源直播自动换源成功率；重构播中多线路卡顿检测窗口（首帧预热保护窗 + 有效卡顿时长门槛 + 滑窗累计判定），彻底消除起播低缓冲误切流。
+- **多源分页与协议兼容性加固**：完善 Emby / Jellyfin 多线路分页检索与直播直搜参数，精准分流 HTTP 终态错误（404/410/429/502/503）即刻切换下一线路或跨源兜底，并持续打磨播控与多端稳定性。
 
-[查看 v1.1.2 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.2)
+[查看 v1.1.3 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.3)
 ---
 
 ## Star 趋势
