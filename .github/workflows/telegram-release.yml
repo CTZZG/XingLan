@@ -172,16 +172,49 @@ jobs:
             exit 1
           fi
 
-          RESP=$(curl -fsS --max-time 180 \
+          RESP_FILE="release_assets/tg_resp.json"
+          rm -f "$RESP_FILE"
+
+          set +e
+          CURL_META=$(curl -4 --http1.1 -sS \
+            --connect-timeout 20 \
+            --max-time 300 \
+            -H "Expect:" \
+            -o "$RESP_FILE" \
+            -w "http_code=%{http_code} http_version=%{http_version} remote_ip=%{remote_ip} time_connect=%{time_connect}s size_upload=%{size_upload} speed_upload=%{speed_upload} time_total=%{time_total}s" \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             -F "document=@${APK_FILE};filename=${APK_NAME}" \
             -F "caption=<release_assets/caption.html" \
             --form-string "parse_mode=HTML" \
             -F "reply_markup=<release_assets/reply_markup.json" \
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")
+          CURL_EXIT=$?
+          set -e
 
-          echo "$RESP" | jq -e '.ok == true' >/dev/null || {
-            echo "Telegram API error: $RESP" >&2
+          echo "Telegram upload metrics: exit=${CURL_EXIT} ${CURL_META}"
+
+          if [ "$CURL_EXIT" -ne 0 ]; then
+            echo "Telegram upload failed with curl exit code ${CURL_EXIT}" >&2
+            if [ -s "$RESP_FILE" ]; then
+              echo "Telegram response body (sanitized):" >&2
+              head -c 2048 "$RESP_FILE" | sed -E 's/bot[0-9]+:[A-Za-z0-9_-]+/bot***REDACTED***/g' >&2 || true
+              echo >&2
+            fi
+            exit "$CURL_EXIT"
+          fi
+
+          HTTP_CODE=$(printf '%s\n' "$CURL_META" | awk '{for(i=1;i<=NF;i++) if($i ~ /^http_code=/) {sub(/^http_code=/,"",$i); print $i; exit}}')
+
+          if [ "$HTTP_CODE" != "200" ] || [ ! -s "$RESP_FILE" ] || ! jq -e '.ok == true' "$RESP_FILE" >/dev/null 2>&1; then
+            echo "Telegram API error (HTTP ${HTTP_CODE:-unknown}):" >&2
+            if [ -s "$RESP_FILE" ]; then
+              head -c 2048 "$RESP_FILE" | sed -E 's/bot[0-9]+:[A-Za-z0-9_-]+/bot***REDACTED***/g' >&2 || true
+              echo >&2
+            else
+              echo "<empty response body>" >&2
+            fi
             exit 1
-          }
-          echo "Published ${RELEASE_TAG} to ${TELEGRAM_CHAT_ID} successfully."
+          fi
+
+          MSG_ID=$(jq -r '.result.message_id // empty' "$RESP_FILE" 2>/dev/null || true)
+          echo "Published ${RELEASE_TAG} to ${TELEGRAM_CHAT_ID} successfully (message_id=${MSG_ID:-unknown})."
