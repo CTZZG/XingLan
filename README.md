@@ -54,31 +54,32 @@
 
 本仓库用于发布安装包与版本公告，不包含客户端源码。安装时请从 Releases 的 `Assets` 列表下载 `.apk` 文件，无需下载源码压缩包。
 
-- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.4 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.4/XingLan-v1.1.4-arm64-v8a-release.apk)
+- **[下载最新版](https://github.com/CTZZG/XingLan/releases/latest)** · [查看全部版本](https://github.com/CTZZG/XingLan/releases) · [v1.1.5 推荐下载 (`arm64-v8a`)](https://github.com/CTZZG/XingLan/releases/download/v1.1.5/XingLan-v1.1.5-arm64-v8a-release.apk)
 - **[Telegram 发布频道 `@XingLanApp`](https://t.me/XingLanApp)** · 同步推送新版 `arm64-v8a` 安装包与更新公告；交流与 Bug 反馈可通过频道置顶帖申请加入私密反馈群，或直接提交 [GitHub Issues](https://github.com/CTZZG/XingLan/issues)
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.4` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`29.3 MB`）；已装 `v0.9.4` ～ `v1.1.3` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.5` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`29.6 MB`）；已装 `v0.9.4` ～ `v1.1.4` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256（v3.1 `API 33+`）：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
 > - 兼容升级签名证书 SHA-256（v3.1 `API 24–32`）：`E4:5A:0B:84:D8:A8:CF:FD:2D:3F:2B:43:2C:BA:90:95:0A:8B:30:96:9C:2F:62:CF:C2:AD:63:26:0A:48:55:B8`
-> - `XingLan-v1.1.4-arm64-v8a-release.apk`（`29.3 MB`）：`e4da44fb8f4a2a547ef58aa926bd962ee4376207291e1139c009ecab21c01889`
-> - `XingLan-v1.1.4-armeabi-v7a-release.apk`（`28.5 MB`）：`ce46e7c717f6c264b419fa7e754d8d8591b62c3c5ceb58da01a68a302ef2f201`
-> - `XingLan-v1.1.4-x86_64-release.apk`（`30.6 MB`）：`5e69e2d49e27d6e55f9a0034539995d854c1e9ed648e38673596e454c4f016f4`
-> - `XingLan-v1.1.4-universal-release.apk`（`76.0 MB`）：`7f703ba86a3670986856f6799a51f1dbc09ef076212dc9498161641907385dc1`
+> - `XingLan-v1.1.5-arm64-v8a-release.apk`（`29.6 MB`）：`d6d9293f5cb7659ee2740ae87dc6e4b1a6e64f07c724c42c9d42a12085eda95c`
+> - `XingLan-v1.1.5-armeabi-v7a-release.apk`（`28.9 MB`）：`284a3802d58d97b918165d087a7216903c86562f95461d37cf076a0c1d38af0a`
+> - `XingLan-v1.1.5-x86_64-release.apk`（`30.9 MB`）：`88401d83bcd686ba75ef59441e75a01267c69d9d22b368f2fc4f76bfcb227702`
+> - `XingLan-v1.1.5-universal-release.apk`（`76.9 MB`）：`fa9f25d2b53951450c20fa5e90b005274d0bff4789594b384e85cbbed8dd33d7`
 
-### 近期更新（`v1.1.4`）
+### 近期更新（`v1.1.5`）
 
-- **TUN 智能出口识别与多地区代理分流**：新增 `ProxyPolicyRouter` 与 TUN 智能出口识别，支持直连 / 普通代理 / 香港代理按域与 302 逐跳路由，彻底消除控制面与媒体面出口脑裂并打通 Media3 代理兜底；强化 `451`/`429`（含 `Retry-After`）分类与锁区 fail-closed 保护。
-- **CC Play / myTV DRM 4K50 & 1080p50 稳播与零 `429`**：彻底解决 Widevine L1 黑屏僵死与授权瀑布，实现 4K50/1080p50 HEVC L1 持续稳定输出与零 `429` 限流；支持长播访客令牌自动续签与弱网分档抗抖动缓冲。
-- **ART GC 22×–53× 降幅、堆内存 19× 压缩与原生 Media3 Grant**：大体积动态 MPD 解析迁出主线程并优化 MUP 缓存与分档内存阈值，实测播中 ART GC 下降 22×–53×、Java 堆峰值增量压缩 19×，并引入原生 Media3 有界分片 Grant 数据面机制。
-- **`C0` 零 WebView 冷启瘦身、直播切台抽屉重构与 WakeLock 零泄漏**：纯点播首页冷启实现 `WebViews=0`（节省约 `55 MB` 内存）；重构横屏直播左下角切台抽屉（可视列表高度翻倍至 `5+` 条、零死区零遮挡）并优化 120Hz 弹幕与渲染流畅度；彻底消除后台 `ExoPlayer:WakeLockManager` 休眠锁泄漏（`< 1s` 归零释放）并加固全链路安全边界。
-- **`v1.1.4` 增量修复更新**：在不升级版本号（保持 `v1.1.4+68`、同架构直接覆盖安装）下，修复同实例 Widevine 证书 Provisioning 竞态并收口分阶段错误分类，优化动态 DASH 实时边沿稳播（消除 `2×2` 重试叠加并将 `pairDevice` 控制面与媒体恢复解耦），同时收口 Android 单写者 `FLAG_KEEP_SCREEN_ON` 亮屏锁生命周期并补齐内置 Kotlin JUnit 回归验证。
+- **AI 字幕 2.2 全量三路提取**：新增容器内封文本字幕独立提取管线，协同 Emby / Jellyfin 内封轨道拉取与 `libmpv` 实时流智能调度，结合轨道优选与源语言检测全面打通内封及外挂文本字幕。
+- **零空窗双语预译与免费 B 站模型一键启用**：全新滚动预译调度器围绕当前播放与拖动落点抢先预译，支持纯译文与双语对照无缝切换；内置 B 站免费翻译模型 `Index-Translate-35B-A3B` 一键预设，并继续支持自定义 OpenAI 兼容服务。
+- **紧凑横屏抽屉与拖动提示**：新增播放器内独立 AI 字幕侧栏抽屉与顶部轻量 HUD 状态条，支持源轨、目标语言、重译与缓存管理，同步优化拖动提示及窄横屏高字号防溢出布局。
+- **断流无损续译与本地缓存秒开**：按片源与轨道持久化本地译文缓存，再次播放瞬间命中秒开；弱网断流或长距离拖动自动保留已译成果并优先补译当前窗口。
+- **安全边界与停播稳定性加固**：收紧容器字幕提取的代理路由、证书连续性、跨源重定向凭据剥离与 SSRF 防护，并巩固切集与退出播放时的任务取消屏障，杜绝后台残留泄漏。
 
-[查看 v1.1.4 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.4)
+[查看 v1.1.5 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.5)
+
 ---
 
 ## Star 趋势
