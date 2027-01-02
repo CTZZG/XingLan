@@ -59,16 +59,16 @@
 
 | 平台 | 架构 / 格式 | 当前版本 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.4` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`29.2 MB`）；已装 `v0.9.4` ～ `v1.1.3` 下载同架构包可直接覆盖升级 |
+| **Android** | `arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` | `v1.1.4` | 包名 `com.xinglan.media`（常规手机推荐 `arm64-v8a`，`29.3 MB`）；已装 `v0.9.4` ～ `v1.1.3` 下载同架构包可直接覆盖升级 |
 | **Windows / macOS / Linux / TV / iOS** | — | 暂无正式安装包 | 以 Releases 实际提供的安装包为准 |
 
 > **正式签名与完整性校验**（应用内「我的 → 关于与更新」默认对接本仓库检测更新；各版本 `Assets` 均附带 `SHA256SUMS.txt`）：
 > - 正式签名证书 SHA-256（v3.1 `API 33+`）：`B3:BD:CD:2F:B3:C5:C0:2B:7F:15:C1:88:11:E0:C5:09:72:18:96:4C:3C:7B:75:66:AE:F6:A8:33:24:2C:F1:25`
 > - 兼容升级签名证书 SHA-256（v3.1 `API 24–32`）：`E4:5A:0B:84:D8:A8:CF:FD:2D:3F:2B:43:2C:BA:90:95:0A:8B:30:96:9C:2F:62:CF:C2:AD:63:26:0A:48:55:B8`
-> - `XingLan-v1.1.4-arm64-v8a-release.apk`（`29.2 MB`）：`cbfeacacf59826055c48cb32f1f4ff01f79ea4abc77ad030d82fcc0fe685580e`
-> - `XingLan-v1.1.4-armeabi-v7a-release.apk`（`28.4 MB`）：`7b6def8d29c1e9e80e3e28926f933ea7be494587a4b9d794099cf04ee1ef8a59`
-> - `XingLan-v1.1.4-x86_64-release.apk`（`30.5 MB`）：`a2268efc231bcbeb000230b0f4ac7fa1f249b9125e6c39f4a7d3e24b21850ecd`
-> - `XingLan-v1.1.4-universal-release.apk`（`75.7 MB`）：`9f253ad02136dc1467656ebd7418e7f7c1298aa6cfb6d0c5ec9d8fbd08ffed57`
+> - `XingLan-v1.1.4-arm64-v8a-release.apk`（`29.3 MB`）：`e4da44fb8f4a2a547ef58aa926bd962ee4376207291e1139c009ecab21c01889`
+> - `XingLan-v1.1.4-armeabi-v7a-release.apk`（`28.5 MB`）：`ce46e7c717f6c264b419fa7e754d8d8591b62c3c5ceb58da01a68a302ef2f201`
+> - `XingLan-v1.1.4-x86_64-release.apk`（`30.6 MB`）：`5e69e2d49e27d6e55f9a0034539995d854c1e9ed648e38673596e454c4f016f4`
+> - `XingLan-v1.1.4-universal-release.apk`（`76.0 MB`）：`7f703ba86a3670986856f6799a51f1dbc09ef076212dc9498161641907385dc1`
 
 ### 近期更新（`v1.1.4`）
 
@@ -76,6 +76,7 @@
 - **CC Play / myTV DRM 4K50 & 1080p50 稳播与零 `429`**：彻底解决 Widevine L1 黑屏僵死与授权瀑布，实现 4K50/1080p50 HEVC L1 持续稳定输出与零 `429` 限流；支持长播访客令牌自动续签与弱网分档抗抖动缓冲。
 - **ART GC 22×–53× 降幅、堆内存 19× 压缩与原生 Media3 Grant**：大体积动态 MPD 解析迁出主线程并优化 MUP 缓存与分档内存阈值，实测播中 ART GC 下降 22×–53×、Java 堆峰值增量压缩 19×，并引入原生 Media3 有界分片 Grant 数据面机制。
 - **`C0` 零 WebView 冷启瘦身、直播切台抽屉重构与 WakeLock 零泄漏**：纯点播首页冷启实现 `WebViews=0`（节省约 `55 MB` 内存）；重构横屏直播左下角切台抽屉（可视列表高度翻倍至 `5+` 条、零死区零遮挡）并优化 120Hz 弹幕与渲染流畅度；彻底消除后台 `ExoPlayer:WakeLockManager` 休眠锁泄漏（`< 1s` 归零释放）并加固全链路安全边界。
+- **`v1.1.4` 增量修复更新**：在不升级版本号（保持 `v1.1.4+68`、同架构直接覆盖安装）下，修复同实例 Widevine 证书 Provisioning 竞态并收口分阶段错误分类，优化动态 DASH 实时边沿稳播（消除 `2×2` 重试叠加并将 `pairDevice` 控制面与媒体恢复解耦），同时收口 Android 单写者 `FLAG_KEEP_SCREEN_ON` 亮屏锁生命周期并补齐内置 Kotlin JUnit 回归验证。
 
 [查看 v1.1.4 完整更新日志与升级说明](https://github.com/CTZZG/XingLan/releases/tag/v1.1.4)
 ---
